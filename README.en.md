@@ -2,6 +2,8 @@
 
 [中文](README.md) · English
 
+Try the online demo (nothing to install): https://king157419.github.io/ai-nianlun/en/
+
 Your year with AI coding tools, wrapped up in your terminal; press Enter for the full story in your browser. It reads the logs that Claude Code, Codex, Cursor and friends already keep on your machine. Zero dependencies, no network, Node.js 18+.
 
 <!-- clone:start -->

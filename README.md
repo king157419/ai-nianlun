@@ -2,6 +2,8 @@
 
 中文 · [English](README.en.md)
 
+在线看一份演示（不用安装）：https://king157419.github.io/ai-nianlun/
+
 读你电脑上各家 AI 编程工具的使用记录，在终端里打一张年度成绩单，按一下 Enter 就在浏览器里看完整版。零依赖，不联网，需要 Node.js 18 以上。
 
 <!-- clone:start -->
