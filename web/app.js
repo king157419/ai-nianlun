@@ -210,7 +210,7 @@ async function fonts() {
   fontData = {};
   for (const k of ['mono', 'sans', 'serif'])
     try {
-      fontData[k] = await toURL('fonts/' + k + '.woff2');
+      fontData[k] = await toURL((window.__FONTDIR__ || 'fonts/') + k + '.woff2'); // 在线演示站的英文页在子目录里，字体目录由页面给
     } catch {}
   return fontData;
 }
@@ -468,13 +468,13 @@ async function waitReady() {
 
 // ---------- 启动 ----------
 async function main() {
-  // 语言：网址里的 ?lang= 优先，然后是上次选的，最后看浏览器
+  // 语言：网址里的 ?lang= 优先，然后是页面指定的（在线演示站中英各一页），再是上次选的，最后看浏览器
   const q = /[?&]lang=(zh|en)/.exec(location.search);
   let saved = null;
   try {
     saved = localStorage.getItem('nianlun-lang');
   } catch {}
-  const lang = (q && q[1]) || saved || (/^zh/i.test(navigator.language || '') ? 'zh' : 'en');
+  const lang = (q && q[1]) || window.__LANG__ || saved || (/^zh/i.test(navigator.language || '') ? 'zh' : 'en');
   if (!window.__REPORT__ && !window.__REPORTS__) await waitReady();
   try {
     report = (window.__REPORTS__ && window.__REPORTS__[lang]) || window.__REPORT__ || (await (await fetch('/api/report?lang=' + lang)).json());
