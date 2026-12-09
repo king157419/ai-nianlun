@@ -1,0 +1,4 @@
+{"type":"session","version":3,"id":"x1","timestamp":"2026-03-10T08:40:00.000Z","cwd":"/home/demo/.openclaw/workspace"}
+{"type":"message","id":"m1","parentId":null,"message":{"role":"user","content":"没有时间戳的一句"}}
+{"type":"message","id":"m2","parentId":"m1","message":{"role":"assistant","content":[{"type":"text","text":"回答"}],"model":"deepseek-chat","usage":{"input":10,"output":2}}}
+{"type":"thinking_level_change","id":"m3","parentId":"m2","thinkingLevel":"high"}

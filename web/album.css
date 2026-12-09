@@ -1,0 +1,1551 @@
+/* 画册：网页版的默认风格。浅纸色、低饱和，全页只用一套字（思源宋体，中文和拉丁字母都用它）。
+   一页一个大数字或一个名字；左边是字，右边是从数据里长出来的图。进场、退场成对，连续流动。 */
+:root {
+  --serif: 'NL Serif', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
+  --paper: #f4f1ea;
+  --paper2: #ece7dd;
+  --al-text: #2f2a25;
+  --al-sub: #6b635a;
+  --al-mute: #9a9186;
+  --al-line: #dcd4c7;
+  --tone: #8e6b56;
+  --al-ease: cubic-bezier(0.22, 0.7, 0.16, 1);
+}
+
+body.is-album {
+  --font: var(--serif);
+  --text: var(--al-text);
+  --sub: var(--al-sub);
+  --mute: var(--al-mute);
+  --win: #f8f6f1;
+  --edge: var(--al-line);
+  background: var(--paper);
+  color: var(--al-text);
+  font-family: var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+body.is-album #app {
+  height: 100dvh;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+body.is-album .top {
+  padding: 0 clamp(22px, 5.4vw, 96px);
+  max-width: none;
+}
+body.is-album .brand {
+  font-size: 15px;
+  letter-spacing: 0.12em;
+}
+body.is-album .toast {
+  font-family: var(--serif);
+  background: #3d3631;
+  border-radius: 999px;
+  padding: 11px 22px;
+}
+
+.view-album {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+.album {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.album .stage {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* ---------- 一页：左字右图 ---------- */
+.pg {
+  position: absolute;
+  inset: 0;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(36px, 6vw, 110px);
+  align-items: center;
+  padding: 1vh clamp(22px, 7vw, 120px) 3vh;
+}
+.pg .txt {
+  container-type: inline-size;
+  min-width: 0;
+}
+.folio {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  color: var(--al-sub);
+}
+.folio .no {
+  color: var(--tone);
+  font-variant-numeric: tabular-nums;
+}
+.folio i {
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+.big {
+  /* 行高留足：宋体的字身框比字面高出一截，行高太紧会压住上下两行 */
+  margin: 2px 0 0;
+  font-weight: 300;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  color: var(--al-text);
+  overflow-wrap: anywhere;
+}
+.big small {
+  font-size: 0.2em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  margin-left: 0.22em;
+  color: var(--al-sub);
+}
+.big.name {
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.tag {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 3px 14px;
+  border: 1px solid var(--tone);
+  border-radius: 999px;
+  color: var(--tone);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+}
+/* 年度称号下面那句判词：比证据大一号、颜色深一档 */
+.quip {
+  margin: 0 0 10px;
+  max-width: 22em;
+  font-size: clamp(19px, 1.7vw, 26px);
+  line-height: 1.5;
+  color: var(--al-text);
+}
+.line {
+  margin: 0;
+  max-width: 24em;
+  font-size: clamp(17px, 1.45vw, 22px);
+  line-height: 1.75;
+  color: var(--al-sub);
+}
+.line em,
+.colophon em,
+.notes em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--tone);
+}
+
+.fig {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(18px, 3.4vh, 36px);
+}
+.fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ---------- 进场、退场 ---------- */
+.pg .txt > *,
+.pg .fig {
+  animation: alIn 0.95s var(--al-ease) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 40ms);
+}
+@keyframes alIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+.pg.out .txt > *,
+.pg.out .fig {
+  animation: alOut 0.26s cubic-bezier(0.5, 0, 0.75, 0) both;
+  animation-delay: calc(var(--i, 0) * 15ms);
+}
+/* 连着点时：上一页一闪就退，不让新的一页等 */
+.pg.out.fast .txt > *,
+.pg.out.fast .fig {
+  animation-duration: 0.09s;
+  animation-delay: 0s;
+}
+@keyframes alOut {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+.pg .f {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dotIn 0.8s var(--al-ease) both;
+  animation-delay: calc(var(--k) * var(--step, 3ms) + 480ms);
+}
+@keyframes dotIn {
+  from {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+}
+.pg .grow {
+  transform-origin: left center;
+  animation-name: growX;
+  animation-duration: 1.1s;
+}
+@keyframes growX {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+}
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.45s forwards;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.area {
+  animation: alFade 1.2s ease 0.9s both;
+}
+.late {
+  animation: alFade 0.7s ease 1.7s both;
+}
+@keyframes alFade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- 封面 ---------- */
+.pg-cover {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: clamp(28px, 6vh, 64px);
+}
+.pg-cover .txt {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'year kick' 'year title';
+  align-content: end;
+  column-gap: clamp(24px, 4vw, 72px);
+  row-gap: 4px;
+}
+.pg-cover .kick {
+  grid-area: kick;
+  align-self: end;
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  color: var(--al-sub);
+}
+.pg-cover .year {
+  grid-area: year;
+  margin: 0;
+  font-weight: 200;
+  font-size: min(20vw, 24vh);
+  line-height: 1.42;
+  letter-spacing: -0.03em;
+  color: var(--al-text);
+}
+.pg-cover .title {
+  grid-area: title;
+  align-self: start;
+  margin: 0;
+  font-size: clamp(22px, 2.6vw, 38px);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--al-text);
+}
+.f-cover .weavebox {
+  --step: 2.4ms;
+}
+
+/* ---------- 刻度、图例、色带 ---------- */
+.album .axis {
+  position: relative;
+  height: 18px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--al-mute);
+}
+.album .axis span {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+}
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  gap: 12px 32px;
+}
+.legend li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  font-size: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--al-line);
+}
+.legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+.legend .t {
+  color: var(--al-text);
+  overflow-wrap: anywhere;
+}
+.legend .v {
+  margin-left: auto;
+  color: var(--al-sub);
+  font-variant-numeric: tabular-nums;
+}
+.legend.inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+}
+.legend.inline li {
+  border: 0;
+  padding: 0;
+  font-size: 14px;
+}
+.legend.inline .t {
+  color: var(--al-sub);
+}
+.band {
+  display: flex;
+  gap: 3px;
+  height: clamp(28px, 5vh, 44px);
+}
+.band i {
+  border-radius: 2px;
+  transform-origin: left center;
+  animation: growX 1s var(--al-ease) both;
+  animation-delay: calc(var(--k) * 110ms + 420ms);
+}
+.bandbox {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ---------- 日历点阵 ---------- */
+.cal {
+  --step: 10ms;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2px, 0.6vh, 8px);
+}
+.mrow {
+  display: grid;
+  grid-template-columns: 3.4em minmax(0, 1fr) 2em;
+  align-items: center;
+  gap: 16px;
+}
+.mrow .ml,
+.mrow .mc {
+  font-size: 12px;
+  color: var(--al-mute);
+  white-space: nowrap;
+}
+.mrow .mc {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.specs {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  padding-top: 20px;
+  border-top: 1px solid var(--al-line);
+}
+.specs div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.specs dd {
+  margin: 0;
+  font-size: clamp(20px, 1.9vw, 28px);
+  font-weight: 400;
+  color: var(--al-text);
+  overflow-wrap: anywhere;
+}
+.specs dt {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--al-mute);
+}
+
+/* ---------- 账本、目录、版权页 ---------- */
+.ledger .r {
+  display: grid;
+  grid-template-columns: minmax(4em, 9em) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--al-line);
+  animation: alIn 0.8s var(--al-ease) both;
+  animation-delay: calc(var(--k) * 90ms + 380ms);
+}
+.ledger .t {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.ledger .bar i {
+  display: block;
+  height: 5px;
+  width: var(--w);
+  border-radius: 3px;
+  animation: bar 1.1s var(--al-ease) both;
+  animation-delay: calc(var(--k) * 90ms + 520ms);
+}
+.ledger .v {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  color: var(--al-text);
+}
+.toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.toc li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: clamp(9px, 1.6vh, 15px) 0;
+  border-bottom: 1px solid var(--al-line);
+  animation: alIn 0.8s var(--al-ease) both;
+  animation-delay: calc(var(--k) * 90ms + 380ms);
+}
+.toc .n {
+  font-size: 13px;
+  color: var(--tone);
+  font-variant-numeric: tabular-nums;
+}
+.toc .t {
+  font-size: clamp(17px, 1.5vw, 21px);
+  color: var(--al-text);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.toc .t small {
+  margin-left: 0.8em;
+  font-size: 13px;
+  color: var(--al-mute);
+  letter-spacing: 0.02em;
+}
+.toc .lead {
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 1px dotted var(--al-mute);
+  opacity: 0.7;
+  transform: translateY(-5px);
+}
+.toc .v {
+  font-size: 15px;
+  color: var(--al-sub);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+/* 一张表里各行的名目列一样宽（子网格）：名目长一点（「中间最长歇了」）也不会只把那一行的数挤歪 */
+.colophon {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(5.5em, max-content) minmax(0, 1fr);
+  column-gap: 24px;
+}
+.colophon div {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  padding: clamp(8px, 1.3vh, 12px) 0;
+  border-bottom: 1px solid var(--al-line);
+  font-size: 15px;
+}
+.colophon dt {
+  color: var(--al-mute);
+}
+.colophon dd {
+  margin: 0;
+  color: var(--al-text);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 针织热力、时间轴、作息波形 ---------- */
+.knit {
+  --step: 24ms;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 3vh, 30px);
+}
+.knit .axis {
+  margin-bottom: 4px;
+}
+.tl {
+  --step: 3ms;
+  position: relative;
+  padding-top: 26px;
+}
+.tl .span {
+  position: absolute;
+  top: 0;
+  font-size: 13px;
+  color: var(--tone);
+  white-space: nowrap;
+  animation: alFade 0.8s ease 1.1s both;
+}
+.tl .axis {
+  margin-top: 6px;
+}
+/* 最拼的一周：一周一根柱子，最拼那一周头顶写消息数 */
+.wk {
+  --step: 12ms;
+  position: relative;
+  padding-top: 26px;
+}
+.wk .span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tone);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  animation: alFade 0.8s ease 1.1s both;
+}
+.wk .axis {
+  margin-top: 6px;
+}
+.wk .axis span.on {
+  color: var(--tone);
+  font-weight: 600;
+}
+/* 最长一次对话：24 小时尺子 */
+.sspan .sh {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--al-sub);
+}
+.sspan .sh b {
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--al-text);
+}
+.sspan .stimes {
+  position: relative;
+  height: 22px;
+  font-size: 13px;
+  color: var(--tone);
+  font-variant-numeric: tabular-nums;
+}
+.sspan .stimes span {
+  position: absolute;
+  bottom: 2px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.sspan .stimes span.end {
+  color: var(--al-text);
+}
+.sspan .axis {
+  margin-top: 6px;
+}
+.wave .axis {
+  margin-top: 8px;
+}
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+.week div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.week i {
+  width: min(100%, 28px);
+  height: calc(var(--h) * 0.6px);
+  border-radius: 2px 2px 0 0;
+  background: color-mix(in srgb, var(--tone) 32%, var(--paper));
+  transform-origin: bottom;
+  animation: rise 0.9s var(--al-ease) both;
+  animation-delay: calc(var(--k) * 70ms + 700ms);
+}
+.week .peak i {
+  background: var(--tone);
+}
+.week span {
+  font-size: 12px;
+  color: var(--al-mute);
+  white-space: nowrap;
+}
+.week .peak span {
+  color: var(--al-text);
+}
+.week b {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--al-text);
+  font-variant-numeric: tabular-nums;
+}
+.notes p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--al-sub);
+}
+
+/* ---------- 你说一粒，它回一片 ---------- */
+.vs {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: end;
+}
+.vs .one,
+.vs .many {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.vs .one i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--al-text);
+  animation: dotIn 0.8s var(--al-ease) 0.4s both;
+}
+.vs span {
+  font-size: 13px;
+  color: var(--al-mute);
+  white-space: nowrap;
+}
+.vf {
+  --step: 1.6ms;
+  width: 100%;
+}
+.weavebox.slim {
+  --step: 2ms;
+}
+
+/* ---------- 尾页：分享卡 ---------- */
+.f-share {
+  align-items: center;
+}
+.sharecard {
+  display: block;
+  height: auto;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 64px - 64px - 7vh);
+  aspect-ratio: 1080 / 1350;
+  background: #f8f6f1;
+  box-shadow: 0 34px 60px -42px rgba(60, 45, 30, 0.5), 0 2px 10px -6px rgba(60, 45, 30, 0.18);
+  cursor: default;
+}
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(16px, 3vh, 30px);
+}
+.btns button {
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid #cfc6b8;
+  background: transparent;
+  color: var(--al-text);
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.btns button:hover {
+  border-color: var(--al-text);
+}
+.btns button.main {
+  background: #3d3631;
+  border-color: #3d3631;
+  color: #f6f2ea;
+}
+.btns button.main:hover {
+  background: #2f2a25;
+}
+/* 文字版：次要入口，退成一行带下划线的小字 */
+.btns button.minor {
+  border-color: transparent;
+  padding-left: 8px;
+  padding-right: 8px;
+  color: var(--al-sub);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- 底栏：翻页、页码、一根细细的进度线 ---------- */
+.afoot {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(22px, 7vw, 120px);
+}
+.navs {
+  display: flex;
+  gap: 6px;
+  margin-left: -10px;
+}
+.nav {
+  border: 0;
+  background: none;
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--al-sub);
+  padding: 8px 10px;
+  transition: color 0.25s, opacity 0.25s;
+}
+.nav:hover {
+  color: var(--al-text);
+}
+.nav:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+.count {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--al-mute);
+  font-variant-numeric: tabular-nums;
+}
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  background: var(--tone);
+  opacity: 0.55;
+  transition: width 0.8s var(--al-ease);
+}
+
+/* ---------- 手机：上字下图 ---------- */
+@media (max-width: 760px) {
+  body.is-album .top {
+    height: 54px;
+    padding: 0 18px;
+  }
+  .pg {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: safe center;
+    align-items: start;
+    gap: 22px;
+    padding: 10px 22px 12px;
+  }
+  .big {
+    margin: 0;
+  }
+  .line {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .pg-cover {
+    align-content: center;
+  }
+  .pg-cover .txt {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'kick' 'year' 'title';
+    row-gap: 0;
+  }
+  .pg-cover .year {
+    font-size: 27vw;
+  }
+  .specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mrow {
+    gap: 10px;
+    grid-template-columns: 3em minmax(0, 1fr) 1.6em;
+  }
+  .legend li {
+    font-size: 14px;
+  }
+  .legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+  }
+  .legend li {
+    padding-bottom: 6px;
+  }
+  .toc li {
+    padding: 9px 0;
+  }
+  .colophon {
+    column-gap: 14px;
+  }
+  .colophon div {
+    font-size: 14px;
+    padding: 7px 0;
+  }
+  .ledger .r {
+    grid-template-columns: minmax(3.5em, 6.5em) minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .week i {
+    height: calc(var(--h) * 0.42px);
+  }
+  .tl .axis span:nth-child(even),
+  .wk .axis span:nth-child(even):not(.on) {
+    display: none;
+  }
+  /* 分享页：卡片占满一屏，按钮放在下面 */
+  .pg-share {
+    align-content: center;
+    gap: 16px;
+  }
+  .pg-share .fig {
+    order: 1;
+  }
+  .pg-share .txt {
+    order: 2;
+  }
+  .pg-share .folio,
+  .pg-share .big {
+    display: none;
+  }
+  .pg-share .btns {
+    justify-content: center;
+    margin-top: 0;
+  }
+  .sharecard {
+    max-height: calc(100dvh - 54px - 54px - 96px);
+  }
+  .afoot {
+    height: 54px;
+    padding: 0 18px;
+  }
+  /* 手机上整页按正常网页上下滑：不锁高度、不裁掉，一页比屏幕高时手指往上推就能看到下面；
+     底栏（左下角回上一页的小箭头、页码）贴在屏幕底边，滑到哪都点得到 */
+  body.is-album #app {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+  .view-album {
+    flex: none;
+  }
+  .album {
+    height: auto;
+    grid-template-rows: auto auto;
+  }
+  .album .stage {
+    overflow: visible;
+    min-height: calc(100vh - 108px);
+    min-height: calc(100dvh - 108px);
+    touch-action: pan-y;
+  }
+  .pg {
+    position: relative;
+    inset: auto;
+    min-height: calc(100vh - 108px);
+    min-height: calc(100dvh - 108px);
+  }
+  .pg.out {
+    position: absolute;
+    inset: 0 0 auto 0;
+  }
+  .afoot {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    background: var(--paper);
+  }
+  .progress {
+    position: fixed;
+    z-index: 4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw {
+    stroke-dashoffset: 0;
+  }
+}
+.sspan .stimes span.end i {
+  font-style: normal;
+  color: var(--tone);
+}
+/* 矮手机（高 800 以下）：「你说 vs 它回」那页表格多了「上下文和缓存」一行，最后两行趣味统计让位，不出界 */
+@media (max-width: 760px) and (max-height: 800px) {
+  .f-versus .colophon > div:nth-child(n + 6) {
+    display: none;
+  }
+}
+
+/* ---------- 0.1.6：开场一句、猜一猜、口头禅、那一夜、花絮、称号揭晓、收集册、片尾、工地方块、终端回放、存这一页 ---------- */
+.pg-cover .txt {
+  grid-template-areas: 'year kick' 'year title' 'year open';
+}
+.pg-cover .opening {
+  grid-area: open;
+  align-self: start;
+  margin: 10px 0 0;
+  max-width: 24em;
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.7;
+  color: var(--al-sub);
+}
+.pg-cover .opening em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--tone);
+}
+
+/* 猜一猜：三张牌，翻过来是次数 */
+.gopts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
+  perspective: 900px;
+}
+.gopt {
+  position: relative;
+  height: clamp(130px, 22vh, 210px);
+  border: 0;
+  padding: 0;
+  background: none;
+  font-family: var(--serif);
+  cursor: pointer;
+  perspective: 900px;
+  animation: alIn 0.8s var(--al-ease) both;
+  animation-delay: calc(var(--k) * 90ms + 420ms);
+}
+.gin {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--al-ease);
+  transition-delay: var(--d, 0ms);
+}
+.gopt .face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--al-line);
+  border-radius: 14px;
+  background: #f8f6f1;
+  backface-visibility: hidden;
+  text-align: center;
+}
+.gopt .front i {
+  font-style: normal;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--al-mute);
+}
+.gopt b {
+  font-size: clamp(17px, 1.6vw, 24px);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--al-text);
+  overflow-wrap: anywhere;
+}
+.gopt:hover .front {
+  border-color: var(--tone);
+}
+.gopt .back {
+  transform: rotateY(180deg);
+}
+.gopt .back small {
+  font-size: 14px;
+  color: var(--al-mute);
+}
+/* 叠在一起的两面：没翻的时候背面不占眼，翻到一半再换面（只靠 backface-visibility 的话，有的浏览器会把两面的字叠着认） */
+.gopt .back {
+  visibility: hidden;
+}
+.gopt.flip .back {
+  visibility: visible;
+  transition: visibility 0s linear calc(var(--d, 0ms) + 0.3s);
+}
+.gopt.flip .front {
+  visibility: hidden;
+  transition: visibility 0s linear calc(var(--d, 0ms) + 0.3s);
+}
+.gopt.flip {
+  cursor: default;
+}
+.gopt.flip .gin {
+  transform: rotateY(180deg);
+}
+.gopt.ok .back {
+  background: var(--tone);
+  border-color: var(--tone);
+}
+.gopt.ok .back b,
+.gopt.ok .back small {
+  color: #fbf8f3;
+}
+.gopt.no .back {
+  border-style: dashed;
+}
+.gres {
+  min-height: 1.8em;
+  margin: 0;
+  font-size: clamp(17px, 1.45vw, 22px);
+  color: var(--al-sub);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.6s var(--al-ease), transform 0.6s var(--al-ease);
+}
+.gres.on {
+  opacity: 1;
+  transform: none;
+}
+.gres b {
+  font-weight: 600;
+  color: var(--tone);
+}
+
+/* 口头禅：大字之外只有「正」字计数 */
+.pg-catch .big {
+  color: var(--tone);
+}
+.tally small {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--al-mute);
+}
+.tally svg .f {
+  --step: 14ms;
+}
+
+/* 那一夜 */
+.night {
+  position: relative;
+}
+.night .stimes,
+.f-night .stimes {
+  position: relative;
+  height: 24px;
+  font-size: 14px;
+  color: var(--al-sub);
+}
+.f-night .stimes span {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.f-night .stimes span.end {
+  color: var(--tone);
+  font-weight: 600;
+}
+.night .ns {
+  margin: 4px 0 6px;
+}
+.nlab {
+  position: relative;
+  height: 24px;
+  font-size: 14px;
+  color: var(--al-sub);
+}
+.nlab span {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.nlab.end span {
+  color: var(--tone);
+  font-weight: 600;
+}
+.nlab.you {
+  margin-top: 4px;
+}
+
+/* 花絮：一行一条 */
+.trivia {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: tv;
+}
+.trivia li {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--al-line);
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.5;
+  color: var(--al-text);
+  animation: alIn 0.8s var(--al-ease) both;
+  animation-delay: calc(var(--k) * 70ms + 380ms);
+}
+.trivia li::before {
+  counter-increment: tv;
+  content: counter(tv, decimal-leading-zero);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--al-mute);
+}
+.trivia em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--tone);
+}
+
+/* 称号揭晓：先停在「这一年，你是……」，称号一个字一个字出来，再出判词 */
+.pg-title .lead {
+  margin: 18px 0 0;
+  font-size: clamp(18px, 1.6vw, 24px);
+  color: var(--al-sub);
+}
+.pg-title .big {
+  color: var(--tone);
+}
+.pg-title .big .ch {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.pg-title .big .ch.on {
+  opacity: 1;
+}
+/* 判词先浮出来，证据再晚一点，图最后（都比 0.1.6 慢） */
+.pg-title .later {
+  transition: opacity 1.1s var(--al-ease), transform 1.1s var(--al-ease);
+}
+.pg-title .later.l2 {
+  transition-delay: 0.5s;
+}
+.pg-title.revealing .later,
+.pg-title.revealing .fig {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: none;
+}
+.pg-title .fig {
+  transition: opacity 1.2s var(--al-ease) 0.9s, transform 1.2s var(--al-ease) 0.9s;
+}
+.pg-title .big .ch {
+  transition-duration: 0.5s;
+}
+/* 揭晓完再点一下：右边换成点亮的别的称号（没点亮的不出现） */
+.f-more {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-self: center;
+  animation: alIn 0.7s var(--al-ease) both;
+}
+.f-more .mhead {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--al-sub);
+}
+/* 判词整句写出来（英文长一点就折成两行），不截成省略号 */
+.f-more .tchip small {
+  overflow-wrap: anywhere;
+}
+
+/* 点亮的称号：能点，点了就换成你的年度称号 */
+.tgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px 8px;
+}
+.tchip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--al-line);
+  border-radius: 9px;
+  background: none;
+  font-family: var(--serif);
+  text-align: left;
+  animation: alIn 0.6s var(--al-ease) both;
+  animation-delay: calc(var(--k) * 12ms + 380ms);
+}
+.tchip b {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--al-mute);
+}
+.tchip small {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--al-mute);
+}
+.tchip.lit {
+  border-color: color-mix(in srgb, var(--tone) 55%, var(--al-line));
+  background: color-mix(in srgb, var(--tone) 8%, transparent);
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.tchip.lit b {
+  color: var(--al-text);
+  font-weight: 600;
+}
+.tchip.lit small {
+  color: var(--tone);
+}
+.tchip.lit:hover {
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+}
+.tchip.mine {
+  background: var(--tone);
+  border-color: var(--tone);
+}
+.tchip.mine b,
+.tchip.mine small {
+  color: #fbf8f3;
+}
+.line.hint {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--al-mute);
+}
+
+/* 片尾字幕：在一个窗口里往上滚 */
+.crawl {
+  overflow: hidden;
+  max-height: min(62vh, 560px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+.roll-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 0;
+  text-align: center;
+}
+.cr {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cr .role {
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--al-mute);
+}
+.cr .names {
+  font-size: clamp(17px, 1.5vw, 23px);
+  color: var(--al-text);
+}
+.roll-in .egg {
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--al-sub);
+}
+
+/* 项目榜：工地方块 */
+.site {
+  display: flex;
+  gap: 6px;
+  height: clamp(220px, 40vh, 380px);
+}
+.site .lots {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.lot {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 0;
+  min-height: 0;
+  padding: 10px 14px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0 6px, transparent 6px 14px);
+  animation: alIn 0.8s var(--al-ease) both;
+  animation-delay: calc(var(--k) * 90ms + 400ms);
+}
+.lot b {
+  font-size: clamp(14px, 1.3vw, 20px);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lot span {
+  font-size: 13px;
+  opacity: 0.85;
+}
+/* 右边摞起来的小块：再小也放得下名字和天数 */
+.lots .lot {
+  min-height: 50px;
+  padding: 6px 12px;
+  justify-content: center;
+}
+.lot b,
+.lot span {
+  line-height: 1.3;
+}
+
+/* 命令榜：终端回放（浅纸色的小窗，等宽字） */
+.replay {
+  border: 1px solid var(--al-line);
+  border-radius: 12px;
+  background: #efebe3;
+  overflow: hidden;
+}
+.rbar {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--al-line);
+}
+.rbar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--al-line);
+}
+.rbody {
+  padding: 14px 18px 16px;
+  font-family: 'NL Mono', 'Cascadia Mono', Consolas, Menlo, monospace;
+  font-size: clamp(13px, 1.05vw, 16px);
+  line-height: 1.9;
+}
+.rl {
+  display: flex;
+  gap: 12px;
+  white-space: nowrap;
+  clip-path: inset(0 100% 0 0);
+  animation: typeIn 0.5s steps(18, end) forwards;
+  animation-delay: calc(var(--k) * 240ms + 450ms);
+}
+@keyframes typeIn {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.rl .ps {
+  color: var(--tone);
+}
+.rl .cmd {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--al-text);
+}
+.rl .n {
+  color: var(--al-mute);
+}
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-top: 0.35em;
+  background: var(--tone);
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* 存这一页：右下角一个不起眼的小字按钮 */
+.aright {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.savepg {
+  border: 0;
+  background: none;
+  padding: 6px 2px;
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--al-mute);
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s, border-color 0.25s;
+}
+.savepg:hover {
+  color: var(--al-text);
+  border-bottom-color: var(--al-line);
+}
+
+@media (max-width: 760px) {
+  .pg-cover .txt {
+    grid-template-areas: 'kick' 'year' 'title' 'open';
+  }
+  .gopt {
+    height: 118px;
+  }
+  .gopt b {
+    font-size: 15px;
+  }
+  /* 手机：两栏 */
+  .tgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .tchip {
+    padding: 6px 8px;
+  }
+  .tchip b {
+    font-size: 13px;
+  }
+  .site {
+    height: 260px;
+  }
+  .crawl {
+    max-height: none;
+    mask-image: none;
+  }
+  .aright {
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rl {
+    clip-path: none;
+    animation: none;
+  }
+  .caret {
+    animation: none;
+  }
+}
+
+/* ---------- 0.1.7：封面底下的数、各家与模型两条色带、花费脚注 ---------- */
+.pg-cover .txt {
+  grid-template-areas: 'year kick' 'year title' 'year open' 'year stat';
+}
+.pg-cover .opening {
+  max-width: 30em;
+}
+.cfoot {
+  grid-area: stat;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: clamp(10px, 2.4vh, 26px);
+}
+.cfoot .specs {
+  padding-top: 14px;
+}
+.cfoot .specs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 760px;
+}
+.cfoot .attend {
+  margin: 0;
+  font-size: 14px;
+  color: var(--al-sub);
+}
+.cfoot .attend em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--tone);
+}
+.bandgrp {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bandgrp .bhead {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--al-mute);
+}
+.f-rank .bandbox .band {
+  height: clamp(22px, 3.6vh, 34px);
+}
+.f-rank {
+  gap: clamp(18px, 3.4vh, 34px);
+}
+.fnote {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--al-mute);
+}
+@media (max-width: 760px) {
+  .pg-cover .txt {
+    grid-template-areas: 'kick' 'year' 'title' 'open' 'stat';
+  }
+  .cfoot .specs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+}

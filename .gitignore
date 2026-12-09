@@ -1,0 +1,12 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# 用真实记录跑出来的东西，里面有个人说过的话，不进仓库
+docs/截图/
+AI年轮-*.html
+*.local.json
+
+# 内部调查笔记，带本机信息，不公开
+docs/内部/

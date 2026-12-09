@@ -1,0 +1,51 @@
+{
+  "name": "ai-nianlun",
+  "version": "0.1.11",
+  "description": "AI 年轮 / AI Rings：读本机各家 AI 编程工具的使用记录，在终端里打一张年度成绩单，能出分享图。Your year with AI coding tools, wrapped in your terminal. Zero deps, no network.",
+  "type": "module",
+  "bin": {
+    "ai-nianlun": "bin/nianlun.js",
+    "nianlun": "bin/nianlun.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "web",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "docs/图/风格/分享图-两风格-中英.png",
+    "docs/图/风格/成绩单-中英-深色.png",
+    "docs/图/风格/终端全部页-中.png",
+    "docs/图/风格/网页-简约.png",
+    "docs/图/风格/网页-详细-中.png",
+    "docs/图/风格/网页-详细-手机.png",
+    "docs/图/风格/网页-详细-英.png"
+  ],
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "readme": "node tools/sync-readme.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ai",
+    "wrapped",
+    "year-in-review",
+    "年度总结",
+    "cli",
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini",
+    "antigravity",
+    "deepseek",
+    "copilot",
+    "pi",
+    "ollama",
+    "token",
+    "usage"
+  ]
+}

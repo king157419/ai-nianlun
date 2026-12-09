@@ -1,0 +1,21 @@
+{"type":"metadata","protocol_version":"1.4","created_at":1780000000000}
+{"type":"config.update","config":{"system":"很长的系统提示"},"time":1780000000001}
+{"type":"turn.prompt","input":[{"type":"text","text":"做一个待办应用"}],"origin":{"kind":"user"},"time":1780000001000}
+{"type":"context.append_message","message":{"role":"user","content":[{"type":"text","text":"做一个待办应用"}],"origin":{"kind":"user"}},"time":1780000001001}
+{"type":"llm.request","kind":"loop","model":"k3-256k","modelAlias":"kimi-code/k3-256k","turnStep":"0.1","time":1780000001002}
+{"type":"context.append_loop_event","event":{"type":"step.begin","turnId":"0","step":1},"time":1780000001003}
+{"type":"context.append_loop_event","event":{"type":"content.part","turnId":"0","step":1,"part":{"type":"think","think":"想一想"}},"time":1780000002000}
+{"type":"context.append_loop_event","event":{"type":"content.part","turnId":"0","step":1,"part":{"type":"text","text":"开始写。"}},"time":1780000002001}
+{"type":"context.append_loop_event","event":{"type":"tool.call","turnId":"0","step":1,"toolCallId":"tc1","name":"Write","args":{"path":"D:/demo/todo/app.ts","content":"a\nb"}},"time":1780000002002}
+{"type":"context.append_loop_event","event":{"type":"tool.call","turnId":"0","step":1,"toolCallId":"tc2","name":"Bash","args":{"command":"npm test"}},"time":1780000002003}
+{"type":"context.append_loop_event","event":{"type":"step.end","turnId":"0","step":1,"usage":{"inputOther":100,"output":50,"inputCacheRead":900,"inputCacheCreation":0}},"time":1780000003000}
+{"type":"usage.record","model":"kimi-code/k3-256k","usage":{"inputOther":100,"output":50,"inputCacheRead":900,"inputCacheCreation":0},"usageScope":"turn","time":1780000003000}
+{"type":"context.append_loop_event","event":{"type":"tool.result","toolCallId":"tc1","result":{"output":"ok"}},"time":1780000003001}
+{"type":"turn.steer","input":[{"type":"text","text":"后台任务完成"}],"origin":{"kind":"background_task","taskId":"bash-1"},"time":1780000003500}
+{"type":"turn.prompt","input":[{"type":"text","text":"任务完成通知"}],"origin":{"kind":"system_trigger"},"time":1780000003600}
+this line is broken {"type":"usage.record"
+{"type":"context.append_loop_event","event":{"type":"tool.call","turnId":"0","step":2,"toolCallId":"tc3","name":"Edit","args":{"path":"D:/demo/todo/app.ts","old_string":"a","new_string":"x\ny\nz"}},"time":1780000004000}
+{"type":"usage.record","model":"kimi-code/k3-256k","usage":{"inputOther":20,"output":10,"inputCacheRead":1000,"inputCacheCreation":0},"usageScope":"turn","time":1780000004500}
+{"type":"usage.record","model":"kimi-code/k3-256k","usage":{"inputOther":120,"output":60,"inputCacheRead":1900,"inputCacheCreation":0},"usageScope":"session","time":1780000004600}
+{"type":"turn.steer","input":[{"type":"text","text":"用绿色"}],"origin":{"kind":"user"},"time":1780000005000}
+{"type":"usage.record","model":"kimi-code/k3-256k","usage":{"inputOther":5,"output":5,"inputCacheRead":0,"inputCacheCreation":0},"usageScope":"turn","time":1780000006000}

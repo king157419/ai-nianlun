@@ -1,0 +1,6 @@
+* text=auto eol=lf
+test/fixtures/** -text
+*.png binary
+*.woff2 binary
+*.zip binary
+*.bat text eol=crlf

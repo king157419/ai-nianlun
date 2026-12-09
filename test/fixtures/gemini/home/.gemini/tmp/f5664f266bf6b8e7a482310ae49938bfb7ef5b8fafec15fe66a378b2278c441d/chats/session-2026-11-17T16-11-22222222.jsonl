@@ -1,0 +1,7 @@
+{"sessionId":"22222222-bbbb-4bbb-8bbb-000000000002","projectHash":"f5664f266bf6b8e7a482310ae49938bfb7ef5b8fafec15fe66a378b2278c441d","startTime":"2026-11-17T16:11:52.334Z","lastUpdated":"2026-11-17T16:11:52.334Z","kind":"main"}
+{"id":"env-fixed-id","timestamp":"2026-11-17T16:11:52.336Z","type":"user","content":[{"text":"<session_context>\nThis is the Gemini CLI. We are setting up the context for our chat.\n</session_context>"}]}
+{"$set":{"lastUpdated":"2026-11-17T16:11:52.339Z"}}
+{"id":"u1","timestamp":"2026-11-17T16:12:00.000Z","type":"user","content":[{"text":"帮我写个脚本"}]}
+{"id":"g1","timestamp":"2026-11-17T16:12:05.000Z","type":"gemini","content":"","model":"gemini-3-flash-preview","tokens":{"input":100,"output":10,"cached":0,"thoughts":0,"tool":0,"total":110}}
+{"id":"g1","timestamp":"2026-11-17T16:12:05.000Z","type":"gemini","content":"写好了","model":"gemini-3.1-pro-preview","tokens":{"input":200,"output":20,"cached":50,"thoughts":5,"tool":0,"total":225},"toolCalls":[{"id":"w1","name":"write_file","args":{"file_path":"D:\\work\\proj2\\s.sh","content":"x\ny"},"status":"success","timestamp":"2026-11-17T16:12:06.000Z"}]}
+{"$set":{"lastUpdated":"2026-11-17T16:12:07.000Z"}}

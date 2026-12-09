@@ -1,0 +1,6 @@
+{"type":"session","version":3,"id":"s-legacy","timestamp":"2026-03-10T06:00:00.000Z","cwd":"/home/demo/.openclaw/workspace"}
+{"type":"message","id":"00000016","parentId":null,"timestamp":"2026-03-10T06:01:00.000Z","message":{"role":"user","content":[{"type":"text","text":"[WhatsApp 妈妈 +86 2026-03-10 14:01] 周末回家吃饭吗"}],"timestamp":1773122460000}}
+{"type":"message","id":"00000017","parentId":null,"timestamp":"2026-03-10T06:02:00.000Z","message":{"role":"assistant","content":[{"type":"text","text":"我帮你回复：回。"}],"timestamp":1773122520000,"model":"openai/gpt-4.1","usage":{"input":400,"output":12,"cacheRead":0,"cacheWrite":0,"totalTokens":412,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0.001}}}}
+这一行坏了
+{"type":"message","id":"00000018","parentId":null,"timestamp":"2026-03-10T06:03:00.000Z","message":{"role":"user","content":[{"type":"image","data":"...","mimeType":"image/png"}],"timestamp":1773122580000}}
+{"type":"message","id":"00000019","parentId":null,"timestamp":"2026-03-10T06:04:00.000Z","message":{"role":"assistant","content":[],"timestamp":1773122640000,"model":"openai/gpt-4.1","stopReason":"error","errorMessage":"rate limit"}}

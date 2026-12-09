@@ -1,0 +1,278 @@
+[
+ {
+  "uuid": "cw-1",
+  "name": "写周报",
+  "summary": "",
+  "created_at": "2026-03-10T02:00:00.000000Z",
+  "updated_at": "2026-03-10T02:10:00.000000Z",
+  "account": {
+   "uuid": "acct-x"
+  },
+  "chat_messages": [
+   {
+    "uuid": "m1",
+    "sender": "human",
+    "created_at": "2026-03-10T02:01:00.000000Z",
+    "updated_at": "2026-03-10T02:01:00.000000Z",
+    "text": "帮我写本周周报",
+    "content": [
+     {
+      "type": "text",
+      "text": "帮我写本周周报",
+      "start_timestamp": "2026-03-10T02:01:00.000000Z",
+      "stop_timestamp": "2026-03-10T02:01:00.000000Z"
+     }
+    ],
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "m2",
+    "sender": "assistant",
+    "created_at": "2026-03-10T02:02:00.000000Z",
+    "updated_at": "2026-03-10T02:02:00.000000Z",
+    "text": "",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "先问问做了什么……"
+     },
+     {
+      "type": "text",
+      "text": "先查一下格式。"
+     },
+     {
+      "type": "tool_use",
+      "id": "t1",
+      "name": "web_search",
+      "input": {
+       "query": "周报格式"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "web_search",
+      "is_error": false,
+      "content": [
+       {
+        "type": "text",
+        "text": "结果"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "周报如下……"
+     }
+    ],
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "m3",
+    "sender": "human",
+    "created_at": "2026-03-10T02:03:00.000000Z",
+    "updated_at": "2026-03-10T02:03:00.000000Z",
+    "text": "",
+    "content": [],
+    "attachments": [
+     {
+      "file_name": "notes.txt",
+      "file_size": 120,
+      "file_type": "text/plain",
+      "extracted_content": "本周做了 A、B"
+     }
+    ],
+    "files": []
+   },
+   {
+    "uuid": "m4",
+    "sender": "assistant",
+    "created_at": "2026-03-10T02:04:00.000000Z",
+    "text": "根据附件补充了内容。",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ },
+ {
+  "uuid": "cw-2",
+  "name": "空的",
+  "created_at": "2026-03-10T02:20:00.000000Z",
+  "updated_at": "2026-03-10T02:20:00.000000Z",
+  "chat_messages": []
+ },
+ {
+  "uuid": "cw-3",
+  "name": "取名字",
+  "created_at": "2026-03-10T02:30:00.000000Z",
+  "updated_at": "2026-03-10T02:40:00.000000Z",
+  "chat_messages": [
+   {
+    "uuid": "b1",
+    "sender": "human",
+    "created_at": "2026-03-10T02:31:00.000000Z",
+    "updated_at": "2026-03-10T02:31:00.000000Z",
+    "text": "给猫取个名字",
+    "content": [
+     {
+      "type": "text",
+      "text": "给猫取个名字",
+      "start_timestamp": "2026-03-10T02:31:00.000000Z",
+      "stop_timestamp": "2026-03-10T02:31:00.000000Z"
+     }
+    ],
+    "attachments": [],
+    "files": [],
+    "parent_message_uuid": "00000000-0000-4000-8000-000000000000"
+   },
+   {
+    "uuid": "b2",
+    "sender": "assistant",
+    "created_at": "2026-03-10T02:32:00.000000Z",
+    "updated_at": "2026-03-10T02:32:00.000000Z",
+    "text": "",
+    "content": [
+     {
+      "type": "text",
+      "text": "叫年糕？"
+     }
+    ],
+    "attachments": [],
+    "files": [],
+    "parent_message_uuid": "b1"
+   },
+   {
+    "uuid": "b3old",
+    "sender": "human",
+    "created_at": "2026-03-10T02:33:00.000000Z",
+    "updated_at": "2026-03-10T02:33:00.000000Z",
+    "text": "要两个字的",
+    "content": [
+     {
+      "type": "text",
+      "text": "要两个字的",
+      "start_timestamp": "2026-03-10T02:33:00.000000Z",
+      "stop_timestamp": "2026-03-10T02:33:00.000000Z"
+     }
+    ],
+    "attachments": [],
+    "files": [],
+    "parent_message_uuid": "b2"
+   },
+   {
+    "uuid": "b4old",
+    "sender": "assistant",
+    "created_at": "2026-03-10T02:34:00.000000Z",
+    "updated_at": "2026-03-10T02:34:00.000000Z",
+    "text": "",
+    "content": [
+     {
+      "type": "text",
+      "text": "团子"
+     }
+    ],
+    "attachments": [],
+    "files": [],
+    "parent_message_uuid": "b3old"
+   },
+   {
+    "uuid": "b3",
+    "sender": "human",
+    "created_at": "2026-03-10T02:35:00.000000Z",
+    "updated_at": "2026-03-10T02:35:00.000000Z",
+    "text": "要英文的",
+    "content": [
+     {
+      "type": "text",
+      "text": "要英文的",
+      "start_timestamp": "2026-03-10T02:35:00.000000Z",
+      "stop_timestamp": "2026-03-10T02:35:00.000000Z"
+     }
+    ],
+    "attachments": [],
+    "files": [],
+    "parent_message_uuid": "b2"
+   },
+   {
+    "uuid": "b4",
+    "sender": "assistant",
+    "created_at": "2026-03-10T02:36:00.000000Z",
+    "updated_at": "2026-03-10T02:36:00.000000Z",
+    "text": "",
+    "content": [
+     {
+      "type": "text",
+      "text": "Mochi"
+     }
+    ],
+    "attachments": [],
+    "files": [],
+    "parent_message_uuid": "b3"
+   }
+  ]
+ },
+ {
+  "uuid": "cw-4",
+  "name": "坏的",
+  "created_at": "2026-03-10T02:00:00.000000Z"
+ },
+ {
+  "uuid": "cw-5",
+  "name": "",
+  "created_at": "2026-03-10T02:50:00.000000Z",
+  "chat_messages": [
+   {
+    "uuid": "e1",
+    "sender": "human",
+    "created_at": "not-a-date",
+    "updated_at": "2026-03-10T02:00:00.000000Z",
+    "text": "时间坏了的一句",
+    "content": [
+     {
+      "type": "text",
+      "text": "时间坏了的一句"
+     }
+    ],
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "e2",
+    "sender": "assistant",
+    "created_at": "2026-03-10T02:51:00.000000Z",
+    "updated_at": "2026-03-10T02:51:00.000000Z",
+    "text": "",
+    "content": [
+     {
+      "type": "text",
+      "text": "收到"
+     }
+    ],
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "e2",
+    "sender": "assistant",
+    "created_at": "2026-03-10T02:51:00.000000Z",
+    "updated_at": "2026-03-10T02:51:00.000000Z",
+    "text": "",
+    "content": [
+     {
+      "type": "text",
+      "text": "收到"
+     }
+    ],
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "e3",
+    "sender": "system",
+    "created_at": "2026-03-10T02:52:00.000000Z",
+    "text": "系统"
+   }
+  ]
+ }
+]

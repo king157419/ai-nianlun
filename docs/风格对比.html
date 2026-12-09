@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 年轮 · 风格对比</title>
+<style>
+  :root {
+    --paper: #f4f2ed;
+    --card: #fbfaf7;
+    --ink: #2f2c28;
+    --mute: #6f6a62;
+    --line: #dedad2;
+    --accent: #a0614a;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  main { max-width: 1260px; margin: 0 auto; padding: 56px 28px 72px; }
+  header { max-width: 760px; margin-bottom: 40px; }
+  h1 { font-size: 30px; font-weight: 600; letter-spacing: .02em; margin: 0 0 10px; }
+  header p { margin: 0 0 8px; color: var(--mute); }
+  code {
+    font-family: inherit;
+    font-size: .92em;
+    background: #ebe7df;
+    color: var(--ink);
+    padding: 1px 7px;
+    border-radius: 4px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px 22px 10px;
+  }
+  .tag { color: var(--accent); font-size: 13px; letter-spacing: .08em; margin: 0; }
+  h2 { font-size: 22px; font-weight: 600; margin: 2px 0 6px; }
+  .cmd { margin: 0 0 10px; }
+  .what { color: var(--mute); margin: 0 0 18px; min-height: 5.1em; }
+  figure { margin: 0 0 22px; }
+  figcaption { font-size: 13px; color: var(--mute); margin-bottom: 6px; }
+  figure a { display: block; }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+  }
+  h3 { font-size: 20px; font-weight: 600; margin: 52px 0 8px; }
+  .lead { color: var(--mute); margin: 0 0 22px; max-width: 760px; }
+  .wide figure { margin-bottom: 28px; }
+  .note { margin-top: 36px; color: var(--mute); font-size: 14px; max-width: 760px; }
+  .note p { margin: 0 0 6px; }
+  @media (max-width: 980px) {
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    .what { min-height: 0; }
+    main { padding: 36px 18px 56px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>风格对比</h1>
+    <p>同一份演示数据。终端只有一张成绩单，后面每按一次 Enter 翻一页；网页和分享图有简约、详细两种风格，网页默认详细，右上角「简约 | 详细」「中 | EN」两个按钮切换，当前那个是深色的。</p>
+  </header>
+
+  <h3>终端：成绩单 + 一页页翻</h3>
+  <p class="lead"><code>nianlun</code>。成绩单的主角是你发了多少条消息，最后一行把 token 总量拆成「你说的 + 它回的 + 上下文和缓存」。之后每按一次 Enter 翻一页（项目榜、命令榜、活跃高峰、各家占比、砸得最狠的文件都各占一页），每页都在 80×24 以内，没有 S 切换。</p>
+  <div class="wide">
+    <figure><figcaption>深色终端，中英文（80×24）</figcaption><a href="图/风格/成绩单-中英-深色.png"><img src="图/风格/成绩单-中英-深色.png" alt="成绩单，深色终端"></a></figure>
+    <figure><figcaption>浅色终端</figcaption><a href="图/风格/成绩单-中英-浅色.png"><img src="图/风格/成绩单-中英-浅色.png" alt="成绩单，浅色终端"></a></figure>
+    <figure><figcaption>全部 14 页，中文（80×24）</figcaption><a href="图/风格/终端全部页-中.png"><img src="图/风格/终端全部页-中.png" alt="终端全部页"></a></figure>
+    <figure><figcaption>几张卡片（最忙的一天、纪录、活跃高峰、项目榜、砸得最狠的文件、年度称号），英文</figcaption><a href="图/风格/终端卡片-英.png"><img src="图/风格/终端卡片-英.png" alt="终端卡片，英文"></a></figure>
+  </div>
+
+  <h3>分享图：简约 · 详细</h3>
+  <p class="lead"><code>nianlun share --style minimal|detailed</code>，默认简约。两种都写主力工具（如「主力：Claude Code 67%」），token 总量注明含上下文和缓存。</p>
+  <div class="wide">
+    <figure><figcaption>简约（中）、详细（中）、简约（英）、详细（英）</figcaption><a href="图/风格/分享图-两风格-中英.png"><img src="图/风格/分享图-两风格-中英.png" alt="两种风格的分享图"></a></figure>
+  </div>
+
+  <h3>网页：详细（默认）</h3>
+  <p class="lead"><code>nianlun web</code>。浅纸色、思源宋体，一页一个大数字或一个名字；图形从数据里长出来：全年织纹、日历点阵、针织热力、作息波形、你说一粒它回一片。最后一页是竖版分享卡。</p>
+  <div class="wide">
+    <figure><figcaption>电脑 · 中文（封面、最忙的一天、砸得最狠的文件、分享）</figcaption><a href="图/风格/网页-详细-中.png"><img src="图/风格/网页-详细-中.png" alt="详细，中文"></a></figure>
+    <figure><figcaption>电脑 · 英文</figcaption><a href="图/风格/网页-详细-英.png"><img src="图/风格/网页-详细-英.png" alt="详细，英文"></a></figure>
+    <figure><figcaption>手机</figcaption><a href="图/风格/网页-详细-手机.png"><img src="图/风格/网页-详细-手机.png" alt="详细，手机"></a></figure>
+  </div>
+
+  <h3>网页：简约</h3>
+  <p class="lead">右上角点「简约」，或者 <code>nianlun web --style minimal</code>。一页看完：大号消息数、年度称号、热力图、八个数，三个分页看各家和模型。</p>
+  <div class="wide">
+    <figure><a href="图/风格/网页-简约.png"><img src="图/风格/网页-简约.png" alt="简约网页版"></a></figure>
+  </div>
+
+  <div class="note">
+    <p>所有图都用 <code>--demo</code> 演示数据生成，不含这台电脑上的任何记录。点图看原尺寸。</p>
+  </div>
+</main>
+</body>
+</html>
