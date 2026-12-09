@@ -10,3 +10,6 @@ AI年轮-*.html
 
 # 内部调查笔记，带本机信息，不公开
 docs/内部/
+
+# 在线演示站（npm run site 生成，GitHub Pages 上发布）
+_site/

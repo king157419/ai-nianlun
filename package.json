@@ -24,7 +24,8 @@
   ],
   "scripts": {
     "test": "node --test \"test/*.test.mjs\"",
-    "readme": "node tools/sync-readme.mjs"
+    "readme": "node tools/sync-readme.mjs",
+    "site": "node tools/build-site.mjs"
   },
   "engines": {
     "node": ">=18"
